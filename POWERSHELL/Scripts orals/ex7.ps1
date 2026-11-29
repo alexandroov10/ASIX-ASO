@@ -1,22 +1,30 @@
 param(
     [Parameter(Mandatory=$true)]
-    [string]$nomOu,
-
+    [string[]]$nomOU,
     [Parameter(Mandatory=$false)]
-    [string]$ruta = "DC=musiccloud, DC=local"
+    [string]$ruta = "DC=musiccloud,DC=local"
 )
 try {
-    $ou = Get-ADObject -Identity "$ruta" -ErrorAction Stop
+    Get-ADObject -Identity $ruta -ErrorAction Stop
 }
 catch {
     exit
 }
-try {
-    $ou = Get-ADOrganitzationalUnit -Identity "OU=$nomOu,$ruta" -ErrorAction Stop
-}
-catch {
-    $ou = $null
-}
-if (-not $OU) {
-    New-ADOrganizationalUnit -Name $nomOu -Path $ruta
+
+foreach ($unitat in $nomOU) {
+    $existeix = $true
+    try {
+        Get-ADOrganizationalUnit -Identity "OU=$unitat,$ruta" -ErrorAction Stop
+    }
+    catch {
+        $existeix = $false
+    }
+
+    if ($existeix -eq $false) {
+        try {
+            New-ADOrganizationalUnit -Name $unitat -Path $ruta -ErrorAction Stop
+        }
+        catch {
+        }
+    }
 }
