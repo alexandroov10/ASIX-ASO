@@ -23,31 +23,46 @@ function comprovacio_ruta {
 }
 
 function comprovacio_ou {
-    $existeix = $true
+    param(
+        [Parameter(Mandatory=$true)]
+        [string]$nom_ou,
+        [Parameter(Mandatory=$true)]
+        [string]$ruta_ou
+    )
     try {
-        Get-ADOrganizationalUnit -Identity "OU=$unitat,$ruta" -ErrorAction Stop
+        $null = Get-ADOrganizationalUnit -Identity "OU=$nom_ou,$ruta_ou" -ErrorAction Stop
+        return $true
     }
     catch {
-        $existeix = $false
+        return $false
     }
-    return $existeix
 }
 
 function crear_ou {
+    param(
+        [Parameter(Mandatory=$true)]
+        [string]$ou_crear,
+        [Parameter(Mandatory=$true)]
+        [string]$ruta_crear
+    )
     try {
-        New-ADOrganizationalUnit -Name $unitat -Path $ruta -ErrorAction Stop
+        New-ADOrganizationalUnit -Name $ou_crear -Path $ruta_crear -ErrorAction Stop
     }
     catch {
     }
 }
 
-comprovar_csv
-comprovacio_ruta
-$dades = Import-Csv -Path $fitxer -Delimiter ";"
-foreach ($unitat in $nomOU) {
-    $existeix = comprovacio_ou
 
-    if ($existeix -eq $false) {
-        crear_ou
+######## MAIN ############
+
+comprovar_csv
+$dades = Import-Csv -Path $fitxer -Delimiter ";"
+
+foreach ($dada in $dades) {
+    if ((comprovacio_ruta $dada.ruta) -eq $true) {
+        if (-not (comprovacio_ou $dada.nomOU $dada.ruta)){
+            crear_ou $dada.nomOU $dada.ruta
+
+        }
     }
 }
