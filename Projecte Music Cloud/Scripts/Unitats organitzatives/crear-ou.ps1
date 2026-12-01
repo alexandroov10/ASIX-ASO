@@ -21,6 +21,7 @@ New-ADOrganizationalUnit -Name $nomOU -Path $rutaOU
 > 3. Torna un error i no crear la OU i es registra amb un warning #>
 
 param(
-    [Parameter(Mandatory$false)]
+    [Parameter(Mandatory=$false)]
     [string]$dades = ".\Unitats organitzatives\dades\dades.csv"
 )
+Write-host $dades
