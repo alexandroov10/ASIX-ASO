@@ -21,4 +21,8 @@ New-ADOrganizationalUnit -Name $nomOU -Path $rutaOU
 > 3. Torna un error i no crear la OU i es registra amb un warning #>
 
 $fitxer_csv = "ASIX-ASO\Projecte Music Cloud\Scripts\Unitats organitzatives\dades\dades.csv"
-dades = Import-Csv -Path $fitxer
+$dades = Import-Csv -Path $fitxer_csv
+
+Write-Host "$dades"
+
+
