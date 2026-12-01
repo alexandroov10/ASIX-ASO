@@ -19,3 +19,8 @@ New-ADOrganizationalUnit -Name $nomOU -Path $rutaOU
 > 1. El script sortiria del programa per no trobar el fitxer i es registra amb un error
 > 2. Donaria un error de on la OU existeix i no crearia un duplicat, es registra amb un warning
 > 3. Torna un error i no crear la OU i es registra amb un warning #>
+
+param(
+    [Parameter(Mandatory$false)]
+    [string]$dades = ".\Unitats organitzatives\dades\dades.csv"
+)
