@@ -3,3 +3,6 @@
 
 2. Variables i parts fixes:
 > $fitxer, $nomOU, $rutaOU
+
+3. Fitxer de dades:
+> El fitxer es separara per ","

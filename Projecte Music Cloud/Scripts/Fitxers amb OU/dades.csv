@@ -1,0 +1,11 @@
+nomOU,rutaOU
+MusicCloud,DC=musiccloud,DC=local
+usuaris,OU=MusicCloud,DC=musiccloud,DC=local
+administracio,OU=MusicCloud,OU=usuaris,DC=musiccloud,DC=local
+comercial,OU=MusicCloud,OU=usuaris,DC=musiccloud,DC=local
+desenvolupament,OU=MusicCloud,OU=usuaris,DC=musiccloud,DC=local
+sistemes,OU=MusicCloud,OU=usuaris,DC=musiccloud,DC=local
+direccio,OU=MusicCloud,OU=usuaris,DC=musiccloud,DC=local
+equips,OU=musiccloud,DC=musiccloud,DC=local
+clients,OU=MusicCloud,OU=equips,DC=musiccloud,DC=local
+servidors,OU=MusicCloud,OU=equips,DC=musiccloud,DC=local
