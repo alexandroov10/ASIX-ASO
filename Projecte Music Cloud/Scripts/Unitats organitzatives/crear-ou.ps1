@@ -20,8 +20,4 @@ New-ADOrganizationalUnit -Name $nomOU -Path $rutaOU
 > 2. Donaria un error de on la OU existeix i no crearia un duplicat, es registra amb un warning
 > 3. Torna un error i no crear la OU i es registra amb un warning #>
 
-param(
-    [Parameter(Mandatory=$false)]
-    [string]$dades = ".\Unitats organitzatives\dades\dades.csv"
-)
-Write-host $dades
+$fitxer = "ASIX-ASO\Projecte Music Cloud\Scripts\Unitats organitzatives\dades\dades.csv"
