@@ -20,4 +20,5 @@ New-ADOrganizationalUnit -Name $nomOU -Path $rutaOU
 > 2. Donaria un error de on la OU existeix i no crearia un duplicat, es registra amb un warning
 > 3. Torna un error i no crear la OU i es registra amb un warning #>
 
-$fitxer = "ASIX-ASO\Projecte Music Cloud\Scripts\Unitats organitzatives\dades\dades.csv"
+$fitxer_csv = "ASIX-ASO\Projecte Music Cloud\Scripts\Unitats organitzatives\dades\dades.csv"
+dades = Import-Csv -Path $fitxer
