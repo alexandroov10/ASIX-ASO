@@ -1,4 +1,4 @@
-1. Funcio principal del scripts:
+<# 1. Funcio principal del scripts:
 > Crear las unitas organitzatives amb un fitxers csv amb la informacio
 ```powershell
 New-ADOrganizationalUnit -Name $nomOU -Path $rutaOU
@@ -18,4 +18,4 @@ New-ADOrganizationalUnit -Name $nomOU -Path $rutaOU
 5. Que pasaria en cada cas
 > 1. El script sortiria del programa per no trobar el fitxer
 > 2. Donaria un error de on la OU existeix i no crearia un duplicat
-> 3. Torna un error i no crear la OU
+> 3. Torna un error i no crear la OU #>
