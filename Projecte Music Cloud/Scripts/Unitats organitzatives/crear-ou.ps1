@@ -31,4 +31,19 @@ $dades = Import-Csv -Path $fitxer_csv
 
 Write-Host "$dades"
 
+function comprovar_ruta{
+    param(
+        [Parameter(Mandatory=$true)]
+        [string]$ruta
+    )
+    $ruta_existeix = $false
+    try{
+        Get-ADOrganizationalUnit -Identity $ruta -ErrorAction Stop
+        $ruta_existeix = $true
+    }
+    catch{
+        $ruta_existeix = $false
+    }
+}
+
 
