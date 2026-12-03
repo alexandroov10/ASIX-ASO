@@ -56,9 +56,21 @@ function comprovar_ou {
     }
     catch{
         return $false
-    }
+    } 
+}
 
-    
+function crear_ou{
+    param(
+        [Parameter(Mandatory=$true)]
+        [string]$crear_ou,
+        [Parameter(Mandatory=$true)]
+        [string]$crear_ruta
+    )
+    try {
+        New-ADOrganizationalUnit -Name $crear_ou -Path $crear_ruta
+    }
+    catch {
+    }
 }
 
 ########## EXECUCIO #########
