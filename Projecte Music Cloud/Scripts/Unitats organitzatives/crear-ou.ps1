@@ -18,7 +18,13 @@ New-ADOrganizationalUnit -Name $nomOU -Path $rutaOU
 5. Que pasaria en cada cas
 > 1. El script sortiria del programa per no trobar el fitxer i es registra amb un error
 > 2. Donaria un error de on la OU existeix i no crearia un duplicat, es registra amb un warning
-> 3. Torna un error i no crear la OU i es registra amb un warning #>
+> 3. Torna un error i no crear la OU i es registra amb un warning 
+
+6. Estructura del scripts
+    1.Importa el fitxer
+    2.Comprovar la ruta si existeix
+    3.Comprova si la OU ja existeix
+    4.Sino existeix llegeix el fitxer i crear fila per fila#>
 
 $fitxer_csv = "C:\Users\Administrador\ASIX-ASO\Projecte Music Cloud\Scripts\Unitats organitzatives\dades\dades.csv"
 $dades = Import-Csv -Path $fitxer_csv
