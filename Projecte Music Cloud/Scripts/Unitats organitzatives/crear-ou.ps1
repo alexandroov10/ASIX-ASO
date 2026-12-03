@@ -26,11 +26,6 @@ New-ADOrganizationalUnit -Name $nomOU -Path $rutaOU
     3.Comprova si la OU ja existeix
     4.Sino existeix llegeix el fitxer i crear fila per fila#>
 
-$fitxer_csv = "C:\Users\Administrador\ASIX-ASO\Projecte Music Cloud\Scripts\Unitats organitzatives\dades\dades.csv"
-$dades = Import-Csv -Path $fitxer_csv
-
-Write-Host "$dades"
-
 function comprovar_ruta{
     param(
         [Parameter(Mandatory=$true)]
@@ -67,13 +62,17 @@ function crear_ou{
         [string]$crear_ruta
     )
     try {
-        New-ADOrganizationalUnit -Name $crear_ou -Path $crear_ruta
+        New-ADOrganizationalUnit -Name $crear_ou -Path $crear_ruta -ErrorAction Stop
     }
     catch {
     }
 }
 
 ########## EXECUCIO #########
+
+$fitxer_csv = "C:\Users\Administrador\ASIX-ASO\Projecte Music Cloud\Scripts\Unitats organitzatives\dades\dades.csv"
+$dades = Import-Csv -Path $fitxer_csv
+
 comprovar_ruta
 comprovar_ou
 
