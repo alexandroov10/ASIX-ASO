@@ -36,13 +36,12 @@ function comprovar_ruta{
         [Parameter(Mandatory=$true)]
         [string]$ruta
     )
-    $ruta_existeix = $false
     try{
         Get-ADOrganizationalUnit -Identity $ruta -ErrorAction Stop
-        $ruta_existeix = $true
+        return $true
     }
     catch{
-        $ruta_existeix = $false
+        return $false
     }
 }
 
