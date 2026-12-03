@@ -45,6 +45,22 @@ function comprovar_ruta{
     }
 }
 
+function comprovar_ou {
+    param (
+        [Parameter(Mandatory=$true)]
+        [string]$ou
+    )
+    try{
+        Get-ADOrganizationalUnit -Identity $ou -ErrorAction Stop
+        return $true
+    }
+    catch{
+        return $false
+    }
+
+    
+}
+
 ########## EXECUCIO #########
 comprovar_ruta
 
