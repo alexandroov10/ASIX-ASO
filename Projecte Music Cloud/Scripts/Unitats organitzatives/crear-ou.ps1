@@ -48,10 +48,10 @@ function comprovar_ruta{
 function comprovar_ou {
     param (
         [Parameter(Mandatory=$true)]
-        [string]$ou
+        [string]$nomOU
     )
     try{
-        Get-ADOrganizationalUnit -Identity $ou -ErrorAction Stop
+        Get-ADOrganizationalUnit -Filter 'Name -like $nomOU'
         return $true
     }
     catch{
@@ -63,5 +63,6 @@ function comprovar_ou {
 
 ########## EXECUCIO #########
 comprovar_ruta
+comprovar_ou
 
 
