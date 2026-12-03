@@ -46,4 +46,7 @@ function comprovar_ruta{
     }
 }
 
+########## EXECUCIO #########
+comprovar_ruta
+
 
