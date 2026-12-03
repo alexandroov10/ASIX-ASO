@@ -37,7 +37,7 @@ function comprovar_ruta{
         [string]$ruta
     )
     try{
-        Get-ADOrganizationalUnit -Identity $ruta -ErrorAction Stop
+        Get-ADObject -Identity $ruta -ErrorAction Stop
         return $true
     }
     catch{
