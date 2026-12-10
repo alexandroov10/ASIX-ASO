@@ -73,7 +73,12 @@ function crear_ou{
 $fitxer_csv = "C:\Users\Administrador\ASIX-ASO\Projecte Music Cloud\Scripts\Unitats organitzatives\dades\dades.csv"
 $dades = Import-Csv -Path $fitxer_csv
 
-comprovar_ruta
-comprovar_ou
+foreach ($dada in $dades){
+    if(comprovar_ruta $dada.rutaOU -eq $true){
+        if(comprovar_ou $dada.nomOU -eq $false){
+            crear_ou
+        }
+    }
+}
 
 
