@@ -75,8 +75,8 @@ $dades = Import-Csv -Path $fitxer_csv
 
 foreach ($dada in $dades){
     if((comprovar_ruta $dada.rutaOU) -eq $true){
-        if((comprovar_ou $dada.nomOU $dada.rutaOU) -eq $false){
-            crear_ou -Name $dada.nomOU -Path $dada.rutaOU
+        if(-not (comprovar_ou $dada.nomOU $dada.rutaOU)){
+            crear_ou $dada.nomOU $dada.rutaOU
         }
     }
 }
