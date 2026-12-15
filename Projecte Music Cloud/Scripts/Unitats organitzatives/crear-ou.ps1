@@ -24,7 +24,8 @@ New-ADOrganizationalUnit -Name $nomOU -Path $rutaOU
     1.Importa el fitxer
     2.Comprovar la ruta si existeix
     3.Comprova si la OU ja existeix
-    4.Sino existeix llegeix el fitxer i crear fila per fila#>
+    4.Sino existeix llegeix el fitxer i crear fila per fila
+#>
 
 function comprovar_ruta{
     param(
