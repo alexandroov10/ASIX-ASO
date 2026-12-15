@@ -54,7 +54,7 @@ function comprovar_ou {
     } 
 }
 
-<#function crear_ou{
+function crear_ou{
     param(
         [Parameter(Mandatory=$true)]
         [string]$crear_ou,
@@ -66,7 +66,7 @@ function comprovar_ou {
     }
     catch {
     }
-}#>
+}
 
 ########## EXECUCIO #########
 
@@ -76,7 +76,11 @@ $dades = Import-Csv -Path $fitxer_csv
 foreach ($dada in $dades){
     if((comprovar_ruta $dada.rutaOU) -eq $true){
         if(-not (comprovar_ou $dada.nomOU $dada.rutaOU)){
-            New-ADOrganizationalUnit -Name $dada.nomOU -Path $dada.rutaOU
+            try{
+                crear_ou $dada.nomOU $dada.rutaOU
+            }
+            catch{
+            }
         }
     }
 }
