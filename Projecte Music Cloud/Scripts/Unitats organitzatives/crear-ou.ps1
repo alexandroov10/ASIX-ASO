@@ -44,7 +44,9 @@ function comprovar_ruta{
 function comprovar_ou {
     param (
         [Parameter(Mandatory=$true)]
-        [string]$nomOU
+        [string]$nomOU,
+        [Parameter(Mandatory=$true)]
+        [string]$rutaOU
     )
     try{
         Get-ADOrganizationalUnit -Filter 'Name -like $nomOU'
