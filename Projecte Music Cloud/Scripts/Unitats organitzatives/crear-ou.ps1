@@ -49,7 +49,7 @@ function comprovar_ou {
         [string]$rutaOU
     )
     try{
-        Get-ADOrganizationalUnit -Filter 'Name -like $nomOU'
+        Get-ADOrganizationalUnit -Filter 'Name -like $nomOU' -ErrorAction -Stop
         return $true
     }
     catch{
