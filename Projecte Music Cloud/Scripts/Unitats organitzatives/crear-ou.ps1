@@ -80,6 +80,7 @@ foreach ($dada in $dades){
                 crear_ou $dada.nomOU $dada.rutaOU
             }
             catch{
+                Write-Warning "Error creant les OU"
             }
         }
     }
