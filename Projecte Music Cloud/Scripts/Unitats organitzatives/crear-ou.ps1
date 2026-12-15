@@ -73,7 +73,7 @@ function crear_ou{
 
 ########## EXECUCIO #########
 
-$fitxer_csv = "C:\Users\Administrador\ASIX-ASO\Projecte Music Cloud\Scripts\Unitats organitzatives\dades\dades.csv"
+$fitxer_csv = Join-Path -Path $PSScriptRoot ".\dades\dades.csv"
 $dades = Import-Csv -Path $fitxer_csv
 
 foreach ($dada in $dades){
