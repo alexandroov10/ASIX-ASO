@@ -40,7 +40,7 @@ function comprovar_ruta{
     }
 }
 
-<#function comprovar_ou {
+function comprovar_ou {
     param (
         [Parameter(Mandatory=$true)]
         [string]$nomOU
@@ -54,7 +54,7 @@ function comprovar_ruta{
     } 
 }
 
-function crear_ou{
+<#function crear_ou{
     param(
         [Parameter(Mandatory=$true)]
         [string]$crear_ou,
