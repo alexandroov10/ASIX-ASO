@@ -73,13 +73,13 @@ function crear_ou{
 
 ########## EXECUCIO #########
 
-$fitxer_csv = Join-Path -Path $PSScriptRoot ".\dade\dades.csv"
+$fitxer_csv = Join-Path -Path $PSScriptRoot ".\dades\dades.csv"
 if ((Test-Path $fitxer_csv) -eq $true){
     $dades = Import-Csv -Path $fitxer_csv
 }
 else {
+    Write-Host "Fitxer no trobat"
     Exit
-    Write-Warning "El fitxer no s'ha trobat o no existeix"
 }
 
 
