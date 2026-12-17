@@ -71,6 +71,16 @@ function crear_ou{
     }
 }
 
+function escriure_log{
+    param(
+        [Parameter(Mandatory=$true)]
+        [string]$missatge,
+        [string]$nivell
+    )
+    $linea = "{0:yyyy-MM-dd HH:mm:ss} [{1}] {2}" -f (Get-Date), $nivell, $missatge
+    Add-Content -Path $fitxer_log -Value $linea
+}
+
 ########## EXECUCIO #########
 $fitxer_log = Join-Path -Path $PSScriptRoot ".\logs\registre.log" ("log_{0:yyyyMMdd_HHmms}.log") -f (Get-Date)
 
