@@ -49,7 +49,7 @@ function comprovar_ou {
         [string]$rutaOU
     )
     try{
-        Get-ADOrganizationalUnit -Filter 'Name -like $nomOU' -ErrorAction -Stop
+        Get-ADOrganizationalUnit -Filter 'Name -like $nomOU' -ErrorAction Stop
         return $true
     }
     catch{
@@ -72,6 +72,7 @@ function crear_ou{
 }
 
 ########## EXECUCIO #########
+$fitxer_log = Join-Path -Path $PSScriptRoot ".\logs\registre.log" ("log_{0:yyyyMMdd_HHmms}.log") -f (Get-Date)
 
 $fitxer_csv = Join-Path -Path $PSScriptRoot ".\dades\dades.csv"
 if ((Test-Path $fitxer_csv) -eq $true){
