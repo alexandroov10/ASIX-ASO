@@ -74,7 +74,13 @@ function crear_ou{
 ########## EXECUCIO #########
 
 $fitxer_csv = Join-Path -Path $PSScriptRoot ".\dades\dades.csv"
-$dades = Import-Csv -Path $fitxer_csv
+if (-not (Test-Path $fitxer_csv)){
+    $dades = Import-Csv -Path $fitxer_csv
+}
+else {
+    Exit
+}
+
 
 foreach ($dada in $dades){
     if((comprovar_ruta $dada.rutaOU) -eq $true){
